@@ -88,7 +88,7 @@ def upload_file_to_item(item_id, filename, file_bytes):
     mutation ($file: File!) {
       add_file_to_column(
         item_id: %s,
-        column_id: "files",
+        column_id: "file_mkygt8j1",
         file: $file
       ) { id }
     }
@@ -101,7 +101,10 @@ def upload_file_to_item(item_id, filename, file_bytes):
         timeout=60,
     )
     resp.raise_for_status()
-    return resp.json()
+    result = resp.json()
+    if result.get("errors"):
+        raise Exception(f"Monday rechazo el archivo: {result['errors']}")
+    return result
 
 
 def parse_client(item):
